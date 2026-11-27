@@ -1,0 +1,333 @@
+/* Configurações Gerais e Imagem de Fundo Temática (Reino Encantado) */
+body {
+    font-family: 'Georgia', serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    color: #2b2b2b;
+   
+    /* IMAGEM DE FUNDO TEMÁTICA */
+    background-image: url('fundo-floresta.png');
+    background-color: #e8f1fa; /* Azul claro suave (fallback) */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    position: relative;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Modo Floresta Sombria (Alto Contraste / Noturno) */
+body.modo-escuro {
+    background-image: none !important;
+    background-color: #0b132b !important; /* Azul meia-noite profundo */
+    color: #f8f9fa;
+}
+
+body.modo-escuro .cabecalho-blog,
+body.modo-escuro .post-blog,
+body.modo-escuro .widget-blog {
+    background-color: #16213e;
+    border-color: #d4af37;
+    color: #f8f9fa;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+}
+
+body.modo-escuro .header-post h2,
+body.modo-escuro .post-blog h3,
+body.modo-escuro .widget-blog h3 {
+    color: #ffd166;
+}
+
+body.modo-escuro .titulo-blog {
+    color: #ffffff;
+}
+
+body.modo-escuro .titulo-blog .parte-dois {
+    color: #ff6b6b;
+}
+
+body.modo-escuro .subtitulo,
+body.modo-escuro .autor,
+body.modo-escuro .legenda-imagem {
+    color: #cbd5e1;
+}
+
+body.modo-escuro .container-imagem-post,
+body.modo-escuro .item-galeria {
+    background-color: #0f172a;
+    border-color: #334155;
+}
+
+body.modo-escuro .widget-blog a {
+    color: #ffd166;
+}
+
+/* Detalhe Decorativo e Maçã Flutuante */
+.brilho-topo-esquerda {
+    position: fixed;
+    top: 55px;
+    left: 0;
+    width: 100px;
+    height: 100px;
+    border-right: 2px dotted rgba(212, 175, 55, 0.5);
+    border-bottom: 2px dotted rgba(212, 175, 55, 0.5);
+    pointer-events: none;
+    z-index: 999;
+}
+
+.maca-flutuante {
+    position: fixed;
+    top: 55px;
+    left: 42px;
+    font-size: 28px;
+    z-index: 999;
+    animation: balancoMaca 3.5s ease-in-out infinite alternate;
+    transform-origin: top center;
+}
+
+@keyframes balancoMaca {
+    0% { transform: translateY(0) rotate(-5deg); }
+    100% { transform: translateY(25px) rotate(5deg); }
+}
+
+/* Barra de Acessibilidade (Azul Royal e Dourado) */
+.menu-acessibilidade {
+    background-color: #1d3557;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px solid #d4af37;
+}
+
+.gif-acessibilidade {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.menu-acessibilidade button {
+    padding: 8px 14px;
+    cursor: pointer;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+    background-color: #b5172c; /* Vermelho Maçã */
+    color: #ffffff;
+    font-weight: bold;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.menu-acessibilidade button:hover {
+    background-color: #8f1122;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+}
+
+/* Estrutura de Layout do Blog */
+.container-principal {
+    max-width: 1100px;
+    width: 90%;
+    margin: 30px auto;
+}
+
+/* Cabeçalho do Blog */
+.cabecalho-blog {
+    background-color: rgba(255, 255, 255, 0.92);
+    padding: 30px;
+    border-radius: 8px;
+    border: 2px solid #d4af37;
+    margin-bottom: 30px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(29, 53, 87, 0.12);
+}
+
+.topo-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #d4af37;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.espaco-logo .logo-blog {
+    max-height: 60px;
+    width: auto;
+}
+
+.meta-blog {
+    font-size: 0.85rem;
+    color: #1d3557;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.titulo-blog {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #1d3557;
+    text-shadow: 1px 1px 0px #ffd166;
+    margin: 10px 0;
+}
+
+.titulo-blog span { display: block; }
+.titulo-blog .parte-dois { font-size: 1.5rem; color: #b5172c; }
+
+.subtitulo {
+    text-align: center;
+    font-style: italic;
+    color: #555;
+    margin-top: 15px;
+}
+
+/* Grid do Blog (Colunas) */
+.layout-blog {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 25px;
+}
+
+@media (max-width: 800px) {
+    .layout-blog { grid-template-columns: 1fr; }
+}
+
+/* Estilo dos Cards (Posts e Widgets) */
+.post-blog {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 35px;
+    border-radius: 8px;
+    border: 1px solid #d4af37;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.header-post h2 {
+    color: #1d3557;
+    font-size: 2rem;
+    margin-top: 0;
+}
+
+.post-blog h3 {
+    color: #b5172c;
+    margin-top: 25px;
+    border-bottom: 1px dashed #d4af37;
+    padding-bottom: 4px;
+}
+
+.lista-obras {
+    padding-left: 20px;
+}
+
+.lista-obras li {
+    margin-bottom: 10px;
+}
+
+.autor { color: #666; font-size: 0.9rem; margin-bottom: 20px; }
+
+/* Gerenciamento de Espaços das Imagens */
+.container-imagem-post {
+    background-color: #fdfbf7;
+    border: 1px solid #e2d1a3;
+    padding: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.imagem-post {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.imagem-lateral {
+    float: right;
+    width: 40%;
+    margin-left: 20px;
+}
+
+@media (max-width: 600px) {
+    .imagem-lateral { float: none; width: 100%; margin-left: 0; }
+}
+
+.legenda-imagem {
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+/* Seção da Galeria (Imagens 3, 4 e 5) */
+.galeria-post {
+    margin-top: 40px;
+    border-top: 1px solid #d4af37;
+    padding-top: 20px;
+}
+
+.grid-galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.item-galeria {
+    background-color: #fdfbf7;
+    border: 1px solid #e2d1a3;
+    padding: 8px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.imagem-galeria {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+/* Barra Lateral (Sidebar) */
+.widget-blog {
+    background-color: rgba(255, 255, 255, 0.93);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #d4af37;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.widget-blog h3 {
+    color: #1d3557;
+    font-size: 1.2rem;
+    margin-top: 0;
+    border-bottom: 2px solid #ffd166;
+    padding-bottom: 5px;
+}
+
+.widget-blog ul { padding-left: 20px; }
+.widget-blog li { margin-bottom: 6px; }
+.widget-blog a { color: #b5172c; text-decoration: none; font-weight: bold; }
+.widget-blog a:hover { text-decoration: underline; }
+
+/* Transições e Rodapé */
+#textoConteudo, #textoConteudo p, #textoConteudo h2, #textoConteudo h3, #textoConteudo li {
+    transition: font-size 0.2s ease-in-out;
+}
+
+.rodape {
+    text-align: center;
+    padding: 30px;
+    color: #1d3557;
+    font-weight: bold;
+    margin-top: 30px;
+    border-top: 2px solid #d4af37;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+}
